@@ -138,6 +138,8 @@ tokens, cost, outcome and the *length* of the question.
   `€5.080,00` and the check let it pass. The EU page writes `81 851` and the check rejected a correct `81,851`. Both
   are fixed, and the tables show the scores after the fixes. The first fix cost every pipeline one answer that had
   counted as correct, the second gained the full service one. The model's outputs were not regenerated.
+- **One answer key was too strict.** To a question that starts with "How many years", the key accepted "5 years" but
+  not "5". It was corrected after the first answers were in.
 - **Ollama's automatic prompt template.** It left out one marker from the model's own template, and the model looped
   on a word until it ran out of tokens. The fix is the ten-line `Modelfile`.
 - **The main Dutch page.** The IND page on highly skilled migrants shows its rules only after a questionnaire. The
