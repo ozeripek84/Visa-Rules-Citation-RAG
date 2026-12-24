@@ -121,7 +121,13 @@ class OpenAICompatible(JsonLLM):
 
 
 class LocalOcc:
-    """OCC-RAG-0.6B through Ollama: its own prompt format, and always an answerability status."""
+    """OCC-RAG-0.6B through Ollama: its own prompt format, and always an answerability status.
+
+    Older Ollama versions (0.9) send the marks between the sections, newer ones (0.40) leave them out. Then
+    the answer is what follows the line that says ANSWERABLE, and the list of used sources stays empty.
+    """
+
+    ANSWER = re.compile(r"<\|answer_start\|>|^ANSWERABLE\s*\n", re.M)
 
     def __init__(self) -> None:
         import openai
@@ -136,7 +142,7 @@ class LocalOcc:
             model=config.LLM_MODEL, messages=[{"role": "user", "content": prompt}], temperature=0
         )
         text, usage = response.choices[0].message.content or "", response.usage
-        answer = text.partition("<|answer_start|>")[2].strip()
+        answer = "".join(self.ANSWER.split(text, maxsplit=1)[1:]).strip()
         reasoning = text.partition("<|reasoning_start|>")[2].partition("<|reasoning_end|>")[0]
         return Draft(
             # No answer section means the model ran out of tokens while looping: treat it as no answer.

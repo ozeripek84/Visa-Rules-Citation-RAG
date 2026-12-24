@@ -76,7 +76,8 @@ the evidence too. Without evidence the model mostly refuses instead of answering
 ## Run it
 
 You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com). The first run downloads about 450 MB of
-models. No key, no cost.
+models. No key, no cost. The results here were measured with Ollama 0.9.6; newer versions (seen with 0.40.25) leave out
+the marks between the model's reasoning and its answer, and the program reads both forms.
 
 ```bash
 uv sync

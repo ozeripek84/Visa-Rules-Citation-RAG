@@ -47,9 +47,30 @@ def test_local_model_output_is_parsed():
     assert "<|source_start|><|source_id|>2 b<|source_end|>" in seen[0]["messages"][0]["content"]
 
 
+# Written by the same model in Ollama 0.40.25, shortened. This version leaves out the marks between sections.
+WITHOUT_MARKS = (
+    "The user is asking for the specific amount of the 'healthcare surcharge' per year.\n\n"
+    '- 1: Explicitly states: "pay the healthcare surcharge - this is usually £1,035 per year".\n\n'
+    "No other source contradicts this figure. Therefore, the answer is derived directly from 1.\n\n"
+    "{status}\n\n{answer}"
+)
+
+
+def test_an_answer_without_marks_is_found():
+    model = llm.LocalOcc()
+    model.client = stub_openai(WITHOUT_MARKS.format(status="ANSWERABLE", answer="£1,035"), [])
+    draft = model.answer("Fee?", ["a", "b"])
+    assert (draft.answerable, draft.answer) == (True, "£1,035")
+
+
 @pytest.mark.parametrize(
     "text",
-    [OCC.format(status="UNANSWERABLE", answer="Not enough information"), "<|source_id|>1 loops forever"],
+    [
+        OCC.format(status="UNANSWERABLE", answer="Not enough information"),
+        "<|source_id|>1 loops forever",
+        WITHOUT_MARKS.format(status="UNANSWERABLE", answer="Not enough information"),
+        WITHOUT_MARKS.partition("{status}")[0],
+    ],
 )
 def test_abstention_and_runaway_output_are_not_answers(text):
     model = llm.LocalOcc()
