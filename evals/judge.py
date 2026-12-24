@@ -1,9 +1,10 @@
-"""Grade the answers with the configured LLM and compare both graders with the hand labels.
+"""Grade answers with the configured LLM and compare both graders with hand labels.
 
-uv run python evals/judge.py results/golden-<model>.json
+uv run python evals/judge.py evals/results/golden-<model>.json
 
-Hand labels live in hand_labels.json: {"<config>/<question id>": true|false}. They were made by reading the
-answer next to the source paragraph, before the LLM judge was run.
+hand_labels.json holds two groups. `blind`: a seeded random sample (20 answers of the full service, 12 of the
+other pipelines), labelled by reading the answer next to the source paragraph, without seeing any score.
+`known_wrong`: 8 wrong answers added later, because the sample holds few, to test the LLM judge on them.
 """
 
 import json
@@ -30,23 +31,27 @@ def main() -> None:
     hand = json.loads((EVALS / "hand_labels.json").read_text(encoding="utf-8"))
     judge = connect()
 
-    rows = []
-    for key, label in hand.items():
+    def grade(key: str, label: bool) -> dict:
         name, qid = key.split("/")
         answer = next(r for r in run["configs"][name]["rows"] if r["id"] == qid)
         verdict = judge.judge(questions[qid]["question"], questions[qid]["reference"], answer["answer"])
-        rows.append({"key": key, "hand": label, "key_facts": answer["correct"], "llm_judge": verdict})
         print(key, label, answer["correct"], verdict, flush=True)
+        return {"key": key, "hand": label, "key_facts": answer["correct"], "llm_judge": verdict}
 
-    labels = [r["hand"] for r in rows]
-    out = {"judge_model": config.LLM_MODEL, "n": len(rows), "hand_correct": sum(labels)}
+    blind = [grade(key, label) for key, label in hand["blind"].items()]
+    wrong = [grade(key, False) for key in hand["known_wrong"]]
+
+    labels = [r["hand"] for r in blind]
+    out = {"judge_model": config.LLM_MODEL, "n": len(blind), "hand_correct": sum(labels)}
     for grader in ("key_facts", "llm_judge"):
-        verdicts = [r[grader] for r in rows]
+        verdicts = [r[grader] for r in blind]
         out[grader] = {
-            "agreement": round(sum(a == b for a, b in zip(labels, verdicts, strict=True)) / len(rows), 4),
+            "agreement": round(sum(a == b for a, b in zip(labels, verdicts, strict=True)) / len(blind), 4),
             "kappa": kappa(labels, verdicts),
         }
-    out["rows"] = rows
+    out["known_wrong"] = len(wrong)
+    out["known_wrong_caught_by_llm_judge"] = sum(not r["llm_judge"] for r in wrong)
+    out["rows"] = blind + wrong
     target = path.with_name(path.stem.replace("golden", "judge") + ".json")
     target.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
