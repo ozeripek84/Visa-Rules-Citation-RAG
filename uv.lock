@@ -1413,6 +1413,11 @@ wheels = [
 ]
 
 [[package]]
+name = "rag-evalkit"
+version = "0.1.0"
+source = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=f1a5c9006895d91992a9009f8cc73eb1834bbee9#f1a5c9006895d91992a9009f8cc73eb1834bbee9" }
+
+[[package]]
 name = "requests"
 version = "2.34.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1599,6 +1604,7 @@ dependencies = [
 dev = [
     { name = "httpx" },
     { name = "pytest" },
+    { name = "rag-evalkit" },
     { name = "ruff" },
 ]
 fetch = [
@@ -1622,6 +1628,7 @@ requires-dist = [
 dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "pytest", specifier = ">=9" },
+    { name = "rag-evalkit", git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=f1a5c9006895d91992a9009f8cc73eb1834bbee9" },
     { name = "ruff", specifier = ">=0.17" },
 ]
 fetch = [

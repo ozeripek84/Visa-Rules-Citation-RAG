@@ -101,6 +101,10 @@ uv run evals/judge.py evals/results/golden-visa-rules-occ.json
 uv run evals/report.py                 # writes the tables in this file
 ```
 
+CI compares the stored answers of the full service with the accepted ones in `evals/baseline.json`, question by
+question, through [Evaluation-Dashboard-RAG](https://github.com/ozeripek84/Evaluation-Dashboard-RAG). A new
+measurement that is worse beyond chance turns the build red. `uv run evals/gate.py --accept` accepts new answers.
+
 ## Bring your own model
 
 <!-- model -->
