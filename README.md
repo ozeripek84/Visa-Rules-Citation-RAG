@@ -1,4 +1,4 @@
-# visa-rules-rag
+# Visa-Rules-Citation-RAG
 
 Work-visa rules change often, and a confident wrong number (a salary threshold, a deadline) is worse than no
 answer. This service answers questions about the UK Skilled Worker visa, the Dutch highly skilled migrant permit
