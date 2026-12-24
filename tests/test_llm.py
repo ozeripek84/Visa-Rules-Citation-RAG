@@ -1,4 +1,7 @@
+import importlib
 import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import anthropic
 import httpx
@@ -63,23 +66,26 @@ def test_openai_compatible_request(monkeypatch):
     assert seen[0]["response_format"]["type"] == "json_schema"
 
 
+def claude_response(stop_reason: str) -> dict:
+    return {
+        "id": "msg",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-opus-5-6",
+        "content": [{"type": "text", "text": json.dumps(PAYLOAD)}],
+        "stop_reason": stop_reason,
+        "stop_sequence": None,
+        "usage": {"input_tokens": 10, "output_tokens": 5},
+    }
+
+
 def claude(monkeypatch, stop_reason: str, seen: list) -> llm.Claude:
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     monkeypatch.setattr(config, "LLM_MODEL", "claude-opus-5-6")
 
     def handle(request):
         seen.append(json.loads(request.content))
-        body = {
-            "id": "msg",
-            "type": "message",
-            "role": "assistant",
-            "model": "claude-opus-5-6",
-            "content": [{"type": "text", "text": json.dumps(PAYLOAD)}],
-            "stop_reason": stop_reason,
-            "stop_sequence": None,
-            "usage": {"input_tokens": 10, "output_tokens": 5},
-        }
-        return httpx2.Response(200, json=body)
+        return httpx2.Response(200, json=claude_response(stop_reason))
 
     model = llm.Claude()
     model.client = anthropic.Anthropic(
@@ -99,3 +105,112 @@ def test_claude_request_and_cost(monkeypatch):
 def test_claude_refusal_is_an_error_not_an_answer(monkeypatch):
     with pytest.raises(llm.LLMError):
         claude(monkeypatch, "refusal", []).answer("Fee?", ["a"])
+
+
+@pytest.fixture
+def server():
+    """A fake provider on this machine that speaks both APIs and remembers what it was sent."""
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            path = self.path.partition("?")[0]
+            key = self.headers["x-api-key"] or self.headers["Authorization"].removeprefix("Bearer ")
+            fake.seen.append((path, key, body["model"]))
+            occ = "occ" in body["model"]
+            draft = OCC.format(status="ANSWERABLE", answer="£819") if occ else json.dumps(PAYLOAD)
+            reply = claude_response("end_turn") if path == "/v1/messages" else chat_response(draft)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(reply).encode())
+
+        def log_message(self, *_):
+            pass
+
+    fake = HTTPServer(("127.0.0.1", 0), Handler)
+    fake.seen, fake.url = [], f"http://127.0.0.1:{fake.server_port}"
+    threading.Thread(target=fake.serve_forever, daemon=True).start()
+    yield fake
+    fake.shutdown()
+    fake.server_close()
+
+
+@pytest.fixture
+def settings(monkeypatch):
+    """Load the settings again as if only these variables were set (empty ones also hide the .env file)."""
+    names = ["LLM_PROVIDER", "LLM_MODEL", "LLM_BASE_URL", "OLLAMA_BASE_URL", "OPENAI_BASE_URL"]
+
+    def load(**env):
+        for name in [*names, "OPENAI_API_KEY", "ANTHROPIC_API_KEY"]:
+            monkeypatch.setenv(name, env.get(name, ""))
+        monkeypatch.setenv("ANTHROPIC_BASE_URL", env.get("ANTHROPIC_BASE_URL", "http://127.0.0.1:9"))
+        importlib.reload(config)
+
+    yield load
+    monkeypatch.undo()
+    importlib.reload(config)
+
+
+CHAT, MESSAGES = "/v1/chat/completions", "/v1/messages"
+
+
+@pytest.mark.parametrize(
+    ("env", "expected"),
+    [
+        ({"OLLAMA_BASE_URL": "{url}/v1"}, (CHAT, "ollama", "visa-rules-occ")),
+        (
+            {"LLM_PROVIDER": "ollama", "LLM_MODEL": "other", "OLLAMA_BASE_URL": "{url}/v1"},
+            (CHAT, "ollama", "other"),
+        ),
+        (
+            {
+                "LLM_PROVIDER": "openai",
+                "LLM_MODEL": "other",
+                "OPENAI_BASE_URL": "{url}/v1",
+                "OPENAI_API_KEY": "k",
+                "OLLAMA_BASE_URL": "http://127.0.0.1:9/v1",  # as in the Docker image: must not be used
+            },
+            (CHAT, "k", "other"),
+        ),
+        (
+            {"LLM_PROVIDER": "anthropic", "ANTHROPIC_API_KEY": "k", "ANTHROPIC_BASE_URL": "{url}"},
+            (MESSAGES, "k", "claude-opus-5-6"),
+        ),
+        # The names this repository used first.
+        ({"LLM_PROVIDER": "local", "LLM_BASE_URL": "{url}/v1"}, (CHAT, "ollama", "visa-rules-occ")),
+        (
+            {
+                "LLM_PROVIDER": "openai",
+                "LLM_MODEL": "other",
+                "LLM_BASE_URL": "{url}/v1",
+                "OPENAI_API_KEY": "k",
+            },
+            (CHAT, "k", "other"),
+        ),
+    ],
+    ids=["default", "ollama-other", "openai", "anthropic", "old-local", "old-openai"],
+)
+def test_each_provider_is_reached_through_its_variables(server, settings, env, expected):
+    settings(**{name: value.format(url=server.url) for name, value in env.items()})
+    assert llm.connect().answer("Fee?", ["a", "b"]).answer == "£819"
+    assert server.seen == [expected]
+
+
+@pytest.mark.parametrize("env", [{"LLM_PROVIDER": "typo"}, {"LLM_PROVIDER": "openai", "OPENAI_API_KEY": "k"}])
+def test_incomplete_settings_say_what_is_missing(settings, env):
+    settings(**env)
+    with pytest.raises(llm.LLMError, match="LLM_"):
+        llm.connect()
+
+
+def test_env_example_lists_the_shared_names_and_no_key():
+    lines = (config.ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+    values = dict(line.split("=", 1) for line in lines if line and not line.startswith("#"))
+    assert values == {
+        "LLM_PROVIDER": "ollama",
+        "LLM_MODEL": "",
+        "OPENAI_BASE_URL": "",
+        "OPENAI_API_KEY": "",
+        "ANTHROPIC_API_KEY": "",
+    }

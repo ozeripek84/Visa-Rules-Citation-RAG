@@ -12,12 +12,19 @@ CORPUS = Path(os.getenv("CORPUS_DIR", ROOT / "data" / "corpus"))
 CACHE = Path(os.getenv("CACHE_DIR", ROOT / ".cache"))
 LOG_FILE = Path(os.getenv("LOG_FILE", ROOT / "logs" / "requests.jsonl"))
 
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "local")  # local | anthropic | openai
+LLM_PROVIDER = os.getenv("LLM_PROVIDER") or "ollama"  # ollama | openai | anthropic
+if LLM_PROVIDER == "local":  # the name before 2026-12-24
+    LLM_PROVIDER = "ollama"
 LLM_MODEL = os.getenv("LLM_MODEL") or {
-    "local": "visa-rules-occ",
+    "ollama": "visa-rules-occ",
     "anthropic": "claude-opus-5-6",
 }.get(LLM_PROVIDER, "")
-LLM_BASE_URL = os.getenv("LLM_BASE_URL") or ("http://127.0.0.1:11434/v1" if LLM_PROVIDER == "local" else None)
+# LLM_BASE_URL is the old name and still works. Each provider has its own variable, so that an address meant
+# for one (the Docker image sets Ollama's) never receives the questions meant for another.
+LLM_BASE_URL = os.getenv("LLM_BASE_URL") or {
+    "ollama": os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434/v1",
+    "openai": os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1",
+}.get(LLM_PROVIDER)
 
 # USD per million tokens (input, output), checked 2026-12-24. Unknown models log a null cost.
 PRICES = {

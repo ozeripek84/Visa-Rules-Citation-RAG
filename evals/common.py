@@ -42,7 +42,7 @@ class CachedLLM:
         self.path = config.CACHE / "drafts.jsonl"
         lines = self.path.read_text(encoding="utf-8").splitlines() if self.path.exists() else []
         self.store = {row["key"]: row for row in map(json.loads, lines)}
-        modelfile = (config.ROOT / "Modelfile").read_text() if config.LLM_PROVIDER == "local" else ""
+        modelfile = (config.ROOT / "Modelfile").read_text() if config.LLM_PROVIDER == "ollama" else ""
         self.version = config.LLM_MODEL + modelfile
         self.last_ms = 0
 

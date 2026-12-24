@@ -96,12 +96,13 @@ class Claude(JsonLLM):
 
 
 class OpenAICompatible(JsonLLM):
-    """OpenAI, Azure OpenAI's v1 endpoint, vLLM, Ollama with a general model..."""
+    """Any service or local server with this API and JSON-schema output, or a general model in Ollama."""
 
     def __init__(self) -> None:
         import openai
 
-        self.client = openai.OpenAI(base_url=config.LLM_BASE_URL)
+        key = "ollama" if config.LLM_PROVIDER == "ollama" else None  # None: the client reads OPENAI_API_KEY
+        self.client = openai.OpenAI(base_url=config.LLM_BASE_URL, api_key=key)
 
     def complete(self, system: str, user: str, schema: dict) -> tuple[dict, int, int]:
         response = self.client.chat.completions.create(
@@ -158,4 +159,11 @@ class LocalOcc:
 
 
 def connect() -> JsonLLM | LocalOcc:
-    return {"local": LocalOcc, "anthropic": Claude, "openai": OpenAICompatible}[config.LLM_PROVIDER]()
+    providers = {"ollama": OpenAICompatible, "openai": OpenAICompatible, "anthropic": Claude}
+    if config.LLM_PROVIDER not in providers:
+        raise LLMError(f"LLM_PROVIDER is {config.LLM_PROVIDER!r}, expected one of {', '.join(providers)}")
+    if not config.LLM_MODEL:
+        raise LLMError("set LLM_MODEL to the model id of your provider")
+    if config.LLM_PROVIDER == "ollama" and "occ" in config.LLM_MODEL.lower():
+        return LocalOcc()  # the default model has its own prompt format
+    return providers[config.LLM_PROVIDER]()

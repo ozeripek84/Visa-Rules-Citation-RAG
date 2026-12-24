@@ -104,6 +104,41 @@ def graders() -> str:
     )
 
 
+def model(run: dict) -> str:
+    return f"""The repository holds no key. The default is a free local model through Ollama. To use another one, copy
+`.env.example` to `.env` and fill in one of these.
+
+Any service or local server with an OpenAI-compatible API (it must support JSON-schema output):
+
+```bash
+LLM_PROVIDER=openai
+LLM_MODEL=<model id>
+OPENAI_BASE_URL=<address ending in /v1>
+OPENAI_API_KEY=<your key, or any word if the server needs none>
+```
+
+Anthropic:
+
+```bash
+LLM_PROVIDER=anthropic
+LLM_MODEL=<model id>
+ANTHROPIC_API_KEY=<your key>
+```
+
+Another model in Ollama: `LLM_MODEL=<name>` alone.
+
+The results above were measured with `{run["model"]}`, the local default, on {run["date"]}, and say nothing about
+other models. One command measures yours:
+
+```bash
+uv run evals/run.py
+```
+
+It sends the {len(run["configs"]["full"]["rows"])} questions through {len(run["configs"])} pipelines, prints the scores and writes
+`evals/results/golden-<model>.json`. The tests run each of these paths against a fake server. No hosted model has
+been called for real."""
+
+
 def main() -> None:
     run = json.loads(RUN.read_text(encoding="utf-8"))
     old = new = README.read_text(encoding="utf-8")
@@ -112,6 +147,7 @@ def main() -> None:
         "findings": findings(run),
         "controls": controls(run),
         "graders": graders(),
+        "model": model(run),
     }
     for name, text in blocks.items():
         block = f"<!-- {name} -->\n{text}\n<!-- /{name} -->"

@@ -91,10 +91,6 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' \
   -d '{"question": "How long is a Skilled Worker visa valid?"}'
 ```
 
-To use Claude or an OpenAI-compatible endpoint instead, copy `.env.example` to `.env` and set `LLM_PROVIDER`. The
-request format of both is covered by tests with a fake transport. Neither has been called for real, so the results
-above say nothing about them.
-
 Reproduce the numbers:
 
 ```bash
@@ -103,6 +99,43 @@ uv run evals/run.py                    # all pipelines, about 90 minutes on a bu
 uv run evals/judge.py evals/results/golden-visa-rules-occ.json
 uv run evals/report.py                 # writes the tables in this file
 ```
+
+## Bring your own model
+
+<!-- model -->
+The repository holds no key. The default is a free local model through Ollama. To use another one, copy
+`.env.example` to `.env` and fill in one of these.
+
+Any service or local server with an OpenAI-compatible API (it must support JSON-schema output):
+
+```bash
+LLM_PROVIDER=openai
+LLM_MODEL=<model id>
+OPENAI_BASE_URL=<address ending in /v1>
+OPENAI_API_KEY=<your key, or any word if the server needs none>
+```
+
+Anthropic:
+
+```bash
+LLM_PROVIDER=anthropic
+LLM_MODEL=<model id>
+ANTHROPIC_API_KEY=<your key>
+```
+
+Another model in Ollama: `LLM_MODEL=<name>` alone.
+
+The results above were measured with `visa-rules-occ`, the local default, on 2026-12-24, and say nothing about
+other models. One command measures yours:
+
+```bash
+uv run evals/run.py
+```
+
+It sends the 78 questions through 6 pipelines, prints the scores and writes
+`evals/results/golden-<model>.json`. The tests run each of these paths against a fake server. No hosted model has
+been called for real.
+<!-- /model -->
 
 ## Design decisions
 
