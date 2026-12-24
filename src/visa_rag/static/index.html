@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa rules, with the paragraph they come from</title>
+<style>
+  :root {
+    --page: #e8edf2;
+    --sheet: #ffffff;
+    --ink: #1b2a4a;
+    --quiet: #54617c;
+    --line: #c3cdda;
+    --action: #20509e;
+    --marker: #ffe25e;
+    --refusal: #7d2145;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 1.0625rem/1.55 Optima, Candara, "Noto Sans", "Segoe UI", sans-serif;
+  }
+  main {
+    max-width: 76rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 4rem; align-items: start;
+  }
+  h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 600; margin: 0 0 .75rem; text-wrap: balance; }
+  .intro { color: var(--quiet); margin: 0 0 2rem; max-width: 34rem; }
+  label { display: block; font-weight: 600; margin-bottom: .4rem; }
+  textarea {
+    width: 100%; min-height: 5.5rem; padding: .75rem .85rem; resize: vertical;
+    font: inherit; color: inherit; background: var(--sheet);
+    border: 1px solid var(--quiet); border-radius: 4px;
+  }
+  button { font: inherit; cursor: pointer; }
+  .ask {
+    margin-top: .75rem; padding: .6rem 1.4rem; border: 0; border-radius: 4px;
+    background: var(--action); color: #fff; font-weight: 600;
+  }
+  .ask:disabled { background: var(--quiet); cursor: progress; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  .examples { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .examples button {
+    padding: .35rem 0; border: 0; background: none; color: var(--action);
+    text-align: left; text-decoration: underline; text-underline-offset: .2em;
+  }
+  #answer { margin-top: 2.25rem; }
+  #answer p { margin: 0 0 .75rem; }
+  .said { font-size: 1.45rem; line-height: 1.35; font-weight: 600; }
+  .said.refused { color: var(--refusal); }
+  .note { color: var(--quiet); font-size: .95rem; }
+  .sheet { background: var(--sheet); padding: 2rem 2.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .sheet h2 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 .2rem; }
+  .sheet .trail { color: var(--quiet); margin: 0 0 1.25rem; font-size: .95rem; }
+  .sheet .para p { margin: 0 0 .55rem; overflow-wrap: anywhere; }
+  mark {
+    color: inherit; padding: .08em .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat left / 100% 100%;
+  }
+  .drawn mark { animation: draw .7s ease-out; }
+  @keyframes draw { from { background-size: 0 100%; } }
+  dl {
+    display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: 1.5rem 0 0;
+    padding-top: 1rem; border-top: 1px solid var(--line); font-size: .95rem;
+  }
+  dt { color: var(--quiet); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  a { color: var(--action); }
+  footer {
+    grid-column: 1 / -1; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    color: var(--quiet); font-size: .95rem;
+  }
+  footer p { margin: 0 0 .4rem; max-width: 60rem; }
+  @media (max-width: 54rem) {
+    main { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; }
+    #sources { margin-top: 1.5rem; }
+    .sheet { padding: 1.4rem 1.25rem 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .drawn mark { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Visa rules, with the paragraph they come from</h1>
+    <p class="intro">Ask about the UK Skilled Worker visa, the Dutch highly skilled migrant permit or the
+      EU Blue Card. If the official pages do not say it, you get no answer instead of a guess.</p>
+    <form id="form">
+      <label for="question">Your question</label>
+      <textarea id="question" minlength="5" maxlength="500" required></textarea>
+      <button class="ask" id="ask">Find the rule</button>
+    </form>
+    <ul class="examples" id="examples">
+      <li><button type="button">What salary must a highly skilled migrant aged 30 or older earn in 2026?</button></li>
+      <li><button type="button">How many hours can I work in a second job on a Skilled Worker visa?</button></li>
+      <li><button type="button">What is the EU Blue Card salary threshold in Germany for 2026?</button></li>
+    </ul>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <section id="sources" aria-label="Source paragraphs"></section>
+  <footer>
+    <p id="disclaimer">This is not legal advice. Rules and amounts change: check the linked official source
+      before you act on it.</p>
+    <p>Contains public sector information licensed under the Open Government Licence v3.0. Sources: GOV.UK,
+      IND (ind.nl), European Commission (CC BY 4.0). Text was converted from the original pages.</p>
+  </footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const REASONS = {
+  low_relevance: "No paragraph in the collection is close to this question.",
+  model_abstained: "Related paragraphs were found, but none of them states the answer.",
+  unsupported: "A draft answer was dropped because its wording or numbers are not in the source paragraphs.",
+};
+
+function sheet(source, quotes) {
+  const box = el("article", "", "sheet drawn");
+  box.append(el("h2", source.title), el("p", source.heading, "trail"));
+  const para = el("div", "", "para");
+  for (const line of source.text.split("\n")) {
+    const p = el("p");
+    let rest = line;
+    for (const quote of quotes.filter((q) => line.includes(q))) {
+      const at = rest.indexOf(quote);
+      if (at < 0) continue;
+      p.append(rest.slice(0, at), el("mark", quote));
+      rest = rest.slice(at + quote.length);
+    }
+    p.append(rest);
+    para.append(p);
+  }
+  const link = el("a", source.url);
+  link.href = source.url;
+  const address = el("dd");
+  address.append(link);
+  const facts = el("dl");
+  facts.append(
+    el("dt", "Address"), address,
+    el("dt", "Page updated"), el("dd", source.source_updated),
+    el("dt", "Copied on"), el("dd", source.retrieved),
+  );
+  box.append(para, facts);
+  return box;
+}
+
+function show(data) {
+  const answer = $("answer");
+  answer.replaceChildren(el("p", data.answer, data.answered ? "said" : "said refused"));
+  if (!data.answered) answer.append(el("p", REASONS[data.reason], "note"));
+  const usage = data.usage;
+  const seconds = ((usage.latency_ms.search + usage.latency_ms.llm) / 1000).toFixed(1);
+  const price = usage.cost_usd === null ? "cost unknown" : "$" + usage.cost_usd;
+  answer.append(el("p", seconds + " seconds, " + (usage.tokens_in + usage.tokens_out) + " tokens, " + price, "note"));
+  $("disclaimer").textContent = data.disclaimer;
+
+  const byParagraph = new Map();
+  for (const { source, quotes } of data.claims) {
+    const key = source.url + source.text;
+    const entry = byParagraph.get(key) ?? { source, quotes: [] };
+    entry.quotes.push(...quotes);
+    byParagraph.set(key, entry);
+  }
+  $("sources").replaceChildren(...[...byParagraph.values()].map((e) => sheet(e.source, e.quotes)));
+}
+
+$("form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("ask").disabled = true;
+  $("sources").replaceChildren();
+  $("answer").replaceChildren(el("p", "Reading the official pages. A local model can take up to a minute.", "note"));
+  try {
+    const response = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: $("question").value }),
+    });
+    if (!response.ok) throw new Error(response.status);
+    show(await response.json());
+  } catch {
+    const text = "The language model did not respond. Check that it is running, then ask again.";
+    $("answer").replaceChildren(el("p", text, "said refused"));
+  } finally {
+    $("ask").disabled = false;
+  }
+});
+$("examples").addEventListener("click", (event) => {
+  if (event.target.tagName !== "BUTTON") return;
+  $("question").value = event.target.textContent;
+  $("form").requestSubmit();
+});
+</script>
+</body>
+</html>
