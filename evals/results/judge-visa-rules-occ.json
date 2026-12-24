@@ -1,0 +1,257 @@
+{
+ "judge_model": "visa-rules-occ",
+ "n": 32,
+ "hand_correct": 27,
+ "key_facts": {
+  "agreement": 1.0,
+  "kappa": 1.0
+ },
+ "llm_judge": {
+  "agreement": 0.8438,
+  "kappa": 0.579
+ },
+ "known_wrong": 8,
+ "known_wrong_caught_by_llm_judge": 8,
+ "rows": [
+  {
+   "key": "full/q08",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "full/q28",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": false
+  },
+  {
+   "key": "full/q53",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q36",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": false
+  },
+  {
+   "key": "full/q43",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q38",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q18",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q02",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q21",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q48",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q52",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q11",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q01",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "rerank/q40",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "full/q45",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q14",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q06",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q15",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q20",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "full/q39",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank_shuffled/q27",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "dense/q55",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "dense/q58",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "dense/q41",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": false
+  },
+  {
+   "key": "dense/q56",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "dense/q46",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "dense/q17",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "hybrid/q26",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "hybrid/q56",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": true
+  },
+  {
+   "key": "rerank_shuffled/q35",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank_shuffled/q33",
+   "hand": true,
+   "key_facts": true,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank_shuffled/q23",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "dense/q08",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "dense/q09",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "hybrid/q11",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "hybrid/q25",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "hybrid/q33",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank/q23",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank/q35",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  },
+  {
+   "key": "rerank/q37",
+   "hand": false,
+   "key_facts": false,
+   "llm_judge": false
+  }
+ ]
+}

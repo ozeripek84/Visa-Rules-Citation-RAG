@@ -625,7 +625,6 @@
        "text": "£819",
        "chunk": "uk-how-much-it-costs#1",
        "quotes": [
-        "If you’re applying from outside the UK, the standard fee depends on whether you’ll be in the UK for:",
         "- up to 3 years - £819 per person"
        ],
        "support": 1.0,
@@ -662,7 +661,6 @@
        "text": "£1,682",
        "chunk": "uk-your-job#8",
        "quotes": [
-        "Approved employers are also known as sponsors, because they are sponsoring you to come to or stay in the UK.",
         "They’ll need to pay a fee - £611 for small businesses and charities or £1,682 for medium and large organisations."
        ],
        "support": 1.0,
@@ -807,7 +805,6 @@
        "text": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
        "chunk": "uk-second-job#4",
        "quotes": [
-        "You can do voluntary work while on the Skilled Worker visa.",
         "This must be unpaid (except for reasonable expenses such as travel) and for one of the following:",
         "- an associated fundraising body (an organisation that raises money for a charity or voluntary organisation)"
        ],
@@ -881,7 +878,6 @@
        "text": "4 years",
        "chunk": "uk-certificate-of-sponsorship-before-4-april-2024#5",
        "quotes": [
-        "You can be paid at least 70% of the lower going rate if your salary will be at least £25,000 per year.",
         "Your total stay in the UK cannot be more than 4 years."
        ],
        "support": 1.0,
@@ -954,8 +950,7 @@
        "text": "3 months",
        "chunk": "nl-apply-recognition#21",
        "quotes": [
-        "Wait for decision on application The IND must take a decision within 3 months.",
-        "We can extend the decision period if it takes longer to decide."
+        "Wait for decision on application The IND must take a decision within 3 months."
        ],
        "support": 1.0,
        "gold_paragraph": true,
@@ -991,7 +986,6 @@
        "text": "No",
        "chunk": "nl-apply-recognition#5",
        "quotes": [
-        "Recognition is mandatory if you want to apply for these residence purposes as a company, educational institution or organisation.",
         "- Holder of a European Blue Card"
        ],
        "support": 1.0,
@@ -1089,8 +1083,7 @@
        "text": "up to three months (90 days)",
        "chunk": "eu-blue-card#13",
        "quotes": [
-        "You can visit other EU Member States for up to three months (90 days) during a six-month period (180 days).",
-        "You may, after living legally for 12 months in the Member State that issued the EU Blue Card, move, live and work with your family in another Member State."
+        "You can visit other EU Member States for up to three months (90 days) during a six-month period (180 days)."
        ],
        "support": 1.0,
        "gold_paragraph": true,

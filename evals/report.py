@@ -65,34 +65,55 @@ def controls(run: dict) -> str:
     return "\n".join(lines)
 
 
-def facts(run: dict) -> str:
-    s = run["configs"]["full"]["summary"]
-    lines = [
-        f"- Correct answers: {s['correct']} of {s['answerable']}, 95% interval "
-        f"{wilson(s['correct'], s['answerable'])}. Correct refusals: "
-        f"{s['unanswerable'] - s['fabricated']} of {s['unanswerable']}, 95% interval "
-        f"{wilson(s['unanswerable'] - s['fabricated'], s['unanswerable'])}.",
-        f"- Answerable questions it refused: {s['false_refusals']} of {s['answerable']}.",
-        f"- Numbers in answers that appear character for character in the retrieved paragraphs: "
-        f"{s['numbers_verbatim']} of {s['numbers']}.",
-        f"- Quotes that are exact substrings of the source: {percent(s['quotes_verbatim'])}.",
-        f"- Median per question: {s['median_tokens_in']:.0f} tokens in, {s['median_tokens_out']:.0f} out, "
-        f"{s['median_llm_ms'] / 1000:.1f} s of model time, $0 (local model).",
-    ]
-    if JUDGE.exists():
-        j = json.loads(JUDGE.read_text(encoding="utf-8"))
-        lines.append(
-            f"- Graders against {j['n']} hand labels: key-fact matching agrees on "
-            f"{percent(j['key_facts']['agreement'])} (kappa {j['key_facts']['kappa']}), the LLM judge on "
-            f"{percent(j['llm_judge']['agreement'])} (kappa {j['llm_judge']['kappa']})."
-        )
-    return "\n".join(lines)
+def findings(run: dict) -> str:
+    base, full = (run["configs"][name]["summary"] for name in ("dense", "full"))
+    failed = [r for r in run["configs"]["full"]["rows"] if r["answerable"] and not r["correct"]]
+    refused = full["unanswerable"] - full["fabricated"]
+    return "\n".join(
+        [
+            f"- **The full service beats the baseline, but not by a proven margin.** {full['correct']} against "
+            f"{base['correct']} correct answers of {full['answerable']}. The 95% intervals "
+            f"({wilson(full['correct'], full['answerable'])} and {wilson(base['correct'], base['answerable'])}) "
+            "overlap.",
+            f"- **The language model is the bottleneck, not the search.** Of the {len(failed)} questions the "
+            f"service failed, {sum(r['recall'] for r in failed)} had the right paragraph among the five. It gave "
+            f"a wrong answer to {full['wrong_answers']} and refused {full['false_refusals']}.",
+            f"- **It refused {refused} of {full['unanswerable']} questions that the pages do not answer** "
+            f"(95% interval {wilson(refused, full['unanswerable'])}) and invented an answer to "
+            f"{full['fabricated']}.",
+            f"- **Numbers:** {full['numbers_verbatim']} of the {full['numbers']} numbers in its answers appear "
+            "character for character in the retrieved paragraphs. All of them match by value, because the "
+            f"service drops the rest. Quotes that are exact copies of the source: "
+            f"{percent(full['quotes_verbatim'])}.",
+            f"- **Speed and cost:** median {full['median_llm_ms'] / 1000:.1f} s of model time, "
+            f"{full['median_tokens_in']:.0f} tokens in and {full['median_tokens_out']:.0f} out, $0. Measured on an "
+            "8 GB M1 laptop that was busy with other work.",
+        ]
+    )
+
+
+def graders() -> str:
+    j = json.loads(JUDGE.read_text(encoding="utf-8"))
+    return (
+        f"Against {j['n']} hand-labelled answers, key-fact matching agreed on "
+        f"{percent(j['key_facts']['agreement'])} (after the number fix described below, which one disagreement "
+        f"led to) and the local model as a judge on "
+        f"{percent(j['llm_judge']['agreement'])} (kappa {j['llm_judge']['kappa']:.2f}). The judge caught "
+        f"{j['known_wrong_caught_by_llm_judge']} of {j['known_wrong']} further answers known to be wrong, but it "
+        "rejected correct ones too. That is why the tables use key-fact matching."
+    )
 
 
 def main() -> None:
     run = json.loads(RUN.read_text(encoding="utf-8"))
     old = new = README.read_text(encoding="utf-8")
-    for name, text in {"ablation": ablation(run), "controls": controls(run), "facts": facts(run)}.items():
+    blocks = {
+        "ablation": ablation(run),
+        "findings": findings(run),
+        "controls": controls(run),
+        "graders": graders(),
+    }
+    for name, text in blocks.items():
         block = f"<!-- {name} -->\n{text}\n<!-- /{name} -->"
         new, count = re.subn(rf"<!-- {name} -->.*?<!-- /{name} -->", lambda _, b=block: b, new, flags=re.S)
         assert count == 1, f"README needs one <!-- {name} --> block"
