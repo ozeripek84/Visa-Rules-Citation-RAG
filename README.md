@@ -7,6 +7,9 @@ its date, and if the pages do not say it, the answer is "Not found in the docume
 
 ![A question, the answer, and the highlighted source paragraph](docs/demo.gif)
 
+*The local model, with the waiting time cut. The first question is one that it gets right: see the results for how
+often it does not.*
+
 It is not legal advice, and it does not judge anyone's eligibility.
 
 ```mermaid
@@ -146,6 +149,11 @@ tokens, cost, outcome and the *length* of the question.
   real users would be phrased less like the source, so expect lower recall on them.
 - The questions, the reference answers and the hand labels were made by an AI assistant (Claude) working on this
   repository. No immigration expert has checked them.
+- The answers depend on wording. "How much does the first application for a highly skilled migrant residence permit
+  cost in the Netherlands?" gets €423. "What does a first residence permit as a highly skilled migrant cost in the
+  Netherlands?" gets a refusal, although the same table is found.
+- A short answer can mislead even with the right quote below it. Asked how many hours a second job may take, the
+  model says "more than 20 hours a week". The page says that *above* 20 hours the visa has to be updated.
 - Key-fact matching does not penalise a missing condition. "£41,700" counts as correct although the rule continues
   "or the going rate, if that is higher". The quote below the answer shows the condition, the answer does not.
 - The pages were copied on 2026-12-24 and are not refreshed on their own. `uv run --group fetch visa-rag fetch`
