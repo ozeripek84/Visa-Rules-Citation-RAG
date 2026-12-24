@@ -1,0 +1,1318 @@
+{
+ "set": "dev",
+ "date": "2026-12-24",
+ "model": "visa-rules-occ",
+ "chunks": 365,
+ "min_rerank_score": 0.0,
+ "min_support": 0.6,
+ "configs": {
+  "rerank": {
+   "summary": {
+    "answerable": 15,
+    "unanswerable": 7,
+    "recall_at_5": 1.0,
+    "correct": 13,
+    "answer_accuracy": 0.8667,
+    "wrong_answers": 1,
+    "false_refusals": 1,
+    "fabricated": 0,
+    "refusal_accuracy": 1.0,
+    "citation_accuracy": null,
+    "claims": 0,
+    "quotes_verbatim": null,
+    "numbers": 9,
+    "numbers_verbatim": 9,
+    "median_tokens_in": 921.0,
+    "median_tokens_out": 266.0,
+    "median_llm_ms": 11663.5
+   },
+   "rows": [
+    {
+     "id": "d01",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£819",
+     "draft": "£819",
+     "correct": true,
+     "retrieved": [
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#2",
+      "uk-your-partner-and-children#9",
+      "uk-switch-to-this-visa#4",
+      "uk-apply-from-outside-the-uk#5"
+     ],
+     "top_score": 7.868,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 659,
+     "tokens_out": 259,
+     "llm_ms": 13079
+    },
+    {
+     "id": "d02",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£1,682",
+     "draft": "£1,682",
+     "correct": true,
+     "retrieved": [
+      "uk-your-job#8",
+      "uk-certificate-of-sponsorship-before-4-april-2024#1",
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#3",
+      "uk-when-you-can-be-paid-less#1"
+     ],
+     "top_score": 4.089,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 1055,
+     "tokens_out": 240,
+     "llm_ms": 13535
+    },
+    {
+     "id": "d03",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "within 8 weeks",
+     "draft": "within 8 weeks",
+     "correct": true,
+     "retrieved": [
+      "uk-your-partner-and-children#13",
+      "uk-extend-your-visa#13",
+      "uk-apply-from-outside-the-uk#4",
+      "uk-your-partner-and-children#9",
+      "uk-switch-to-this-visa#8"
+     ],
+     "top_score": 8.82,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 565,
+     "tokens_out": 264,
+     "llm_ms": 11610
+    },
+    {
+     "id": "d04",
+     "kind": "yesno",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "No",
+     "draft": "No",
+     "correct": true,
+     "retrieved": [
+      "uk-extend-your-visa#0",
+      "uk-extend-your-visa#14",
+      "uk-extend-your-visa#2",
+      "uk-extend-your-visa#11",
+      "uk-extend-your-visa#5"
+     ],
+     "top_score": 6.407,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 514,
+     "tokens_out": 268,
+     "llm_ms": 11386
+    },
+    {
+     "id": "d05",
+     "kind": "exception",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "Yes",
+     "draft": "Yes",
+     "correct": false,
+     "retrieved": [
+      "uk-knowledge-of-english#5",
+      "uk-knowledge-of-english#4",
+      "uk-knowledge-of-english#0",
+      "uk-knowledge-of-english#1",
+      "uk-knowledge-of-english#2"
+     ],
+     "top_score": 8.111,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 680,
+     "tokens_out": 221,
+     "llm_ms": 10485
+    },
+    {
+     "id": "d06",
+     "kind": "condition",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
+     "draft": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
+     "correct": true,
+     "retrieved": [
+      "uk-second-job#4",
+      "uk-overview#6",
+      "uk-overview#1",
+      "uk-your-job#0",
+      "uk-second-job#1"
+     ],
+     "top_score": 8.86,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 939,
+     "tokens_out": 268,
+     "llm_ms": 14101
+    },
+    {
+     "id": "d07",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£315",
+     "draft": "£315",
+     "correct": true,
+     "retrieved": [
+      "uk-your-partner-and-children#5",
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#3",
+      "uk-how-much-it-costs#2",
+      "uk-how-much-it-costs#0"
+     ],
+     "top_score": 7.722,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 1141,
+     "tokens_out": 273,
+     "llm_ms": 10994
+    },
+    {
+     "id": "d08",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "4 years",
+     "draft": "4 years",
+     "correct": true,
+     "retrieved": [
+      "uk-certificate-of-sponsorship-before-4-april-2024#5",
+      "uk-when-you-can-be-paid-less#4",
+      "uk-certificate-of-sponsorship-before-4-april-2024#1",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-certificate-of-sponsorship-before-4-april-2024#3"
+     ],
+     "top_score": 5.3,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 967,
+     "tokens_out": 361,
+     "llm_ms": 16398
+    },
+    {
+     "id": "d09",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "90 days",
+     "draft": "90 days",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#14",
+      "nl-hsm-brochure#51",
+      "nl-hsm-brochure#13",
+      "nl-hsm-brochure#18",
+      "nl-report-changes#3"
+     ],
+     "top_score": 8.298,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 1026,
+     "tokens_out": 282,
+     "llm_ms": 15223
+    },
+    {
+     "id": "d10",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "3 months",
+     "draft": "3 months",
+     "correct": true,
+     "retrieved": [
+      "nl-apply-recognition#6",
+      "nl-apply-recognition#3",
+      "nl-apply-recognition#21",
+      "nl-recognition-withdrawal#3",
+      "nl-apply-recognition#13"
+     ],
+     "top_score": 8.807,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 1045,
+     "tokens_out": 260,
+     "llm_ms": 11257
+    },
+    {
+     "id": "d11",
+     "kind": "yesno",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "No",
+     "draft": "No",
+     "correct": true,
+     "retrieved": [
+      "nl-apply-recognition#5",
+      "nl-sponsor-obligations#22",
+      "nl-sponsor-obligations#33",
+      "nl-sponsor-obligations#21",
+      "nl-apply-recognition#2"
+     ],
+     "top_score": 5.985,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1132,
+     "tokens_out": 306,
+     "llm_ms": 12087
+    },
+    {
+     "id": "d12",
+     "kind": "amount",
+     "answerable": true,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": false,
+     "retrieved": [
+      "nl-fees#13",
+      "nl-fees#3",
+      "nl-fees#27",
+      "nl-fees#4",
+      "nl-fees#34"
+     ],
+     "top_score": 4.142,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 638,
+     "tokens_out": 394,
+     "llm_ms": 13367
+    },
+    {
+     "id": "d13",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "5 years",
+     "draft": "5 years",
+     "correct": true,
+     "retrieved": [
+      "nl-recognition-withdrawal#3",
+      "nl-recognition-withdrawal#1",
+      "nl-recognition-withdrawal#4",
+      "nl-apply-recognition#13",
+      "nl-apply-recognition#6"
+     ],
+     "top_score": 9.938,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 860,
+     "tokens_out": 227,
+     "llm_ms": 8909
+    },
+    {
+     "id": "d14",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "up to three months (90 days)",
+     "draft": "up to three months (90 days)",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#13",
+      "eu-blue-card#10",
+      "eu-blue-card#14",
+      "eu-blue-card#2",
+      "eu-blue-card#15"
+     ],
+     "top_score": 10.519,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [],
+     "tokens_in": 721,
+     "tokens_out": 253,
+     "llm_ms": 9639
+    },
+    {
+     "id": "d15",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "six months",
+     "draft": "six months",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#16",
+      "eu-blue-card#14",
+      "eu-blue-card#10",
+      "eu-blue-card#11",
+      "nl-required-amounts#20"
+     ],
+     "top_score": 9.399,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 606,
+     "tokens_out": 252,
+     "llm_ms": 8305
+    },
+    {
+     "id": "d16",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "uk-how-much-it-costs#1",
+      "uk-when-you-can-be-paid-less#3",
+      "uk-how-much-it-costs#2",
+      "uk-your-partner-and-children#7",
+      "uk-how-much-it-costs#0"
+     ],
+     "top_score": 3.107,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1085,
+     "tokens_out": 294,
+     "llm_ms": 11717
+    },
+    {
+     "id": "d17",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "uk-when-you-can-be-paid-less#3",
+      "uk-knowledge-of-english#3",
+      "nl-fees#29",
+      "nl-fees#27",
+      "nl-fees#13"
+     ],
+     "top_score": -1.407,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 648,
+     "tokens_out": 236,
+     "llm_ms": 7766
+    },
+    {
+     "id": "d18",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "",
+     "correct": true,
+     "retrieved": [
+      "uk-extend-your-visa#6",
+      "uk-extend-your-visa#7",
+      "uk-your-job#4",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-your-job#0"
+     ],
+     "top_score": 5.614,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1467,
+     "tokens_out": 800,
+     "llm_ms": 36103
+    },
+    {
+     "id": "d19",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#14",
+      "nl-hsm-brochure#13",
+      "nl-hsm-brochure#51",
+      "nl-hsm-brochure#18",
+      "nl-hsm-brochure#50"
+     ],
+     "top_score": -0.789,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1188,
+     "tokens_out": 271,
+     "llm_ms": 11919
+    },
+    {
+     "id": "d20",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#2",
+      "nl-required-amounts#20",
+      "nl-required-amounts#18",
+      "nl-required-amounts#21",
+      "nl-required-amounts#17"
+     ],
+     "top_score": 3.165,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1045,
+     "tokens_out": 333,
+     "llm_ms": 13707
+    },
+    {
+     "id": "d21",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "uk-your-job#0",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-overview#0",
+      "uk-how-much-it-costs#0",
+      "uk-your-job#4"
+     ],
+     "top_score": -3.738,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 903,
+     "tokens_out": 247,
+     "llm_ms": 9657
+    },
+    {
+     "id": "d22",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#16",
+      "nl-hsm-brochure#0",
+      "uk-overview#4",
+      "nl-hsm-brochure#21",
+      "nl-hsm-brochure#18"
+     ],
+     "top_score": 1.351,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 781,
+     "tokens_out": 253,
+     "llm_ms": 9981
+    }
+   ]
+  },
+  "full": {
+   "summary": {
+    "answerable": 15,
+    "unanswerable": 7,
+    "recall_at_5": 1.0,
+    "correct": 13,
+    "answer_accuracy": 0.8667,
+    "wrong_answers": 1,
+    "false_refusals": 1,
+    "fabricated": 0,
+    "refusal_accuracy": 1.0,
+    "citation_accuracy": 0.8571,
+    "claims": 14,
+    "quotes_verbatim": 1.0,
+    "numbers": 9,
+    "numbers_verbatim": 9,
+    "median_tokens_in": 820.5,
+    "median_tokens_out": 262.0,
+    "median_llm_ms": 11498.0
+   },
+   "rows": [
+    {
+     "id": "d01",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£819",
+     "draft": "£819",
+     "correct": true,
+     "retrieved": [
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#2",
+      "uk-your-partner-and-children#9",
+      "uk-switch-to-this-visa#4",
+      "uk-apply-from-outside-the-uk#5"
+     ],
+     "top_score": 7.868,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "£819",
+       "chunk": "uk-how-much-it-costs#1",
+       "quotes": [
+        "If you’re applying from outside the UK, the standard fee depends on whether you’ll be in the UK for:",
+        "- up to 3 years - £819 per person"
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 659,
+     "tokens_out": 259,
+     "llm_ms": 13079
+    },
+    {
+     "id": "d02",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£1,682",
+     "draft": "£1,682",
+     "correct": true,
+     "retrieved": [
+      "uk-your-job#8",
+      "uk-certificate-of-sponsorship-before-4-april-2024#1",
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#3",
+      "uk-when-you-can-be-paid-less#1"
+     ],
+     "top_score": 4.089,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "£1,682",
+       "chunk": "uk-your-job#8",
+       "quotes": [
+        "Approved employers are also known as sponsors, because they are sponsoring you to come to or stay in the UK.",
+        "They’ll need to pay a fee - £611 for small businesses and charities or £1,682 for medium and large organisations."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 1055,
+     "tokens_out": 240,
+     "llm_ms": 13535
+    },
+    {
+     "id": "d03",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "within 8 weeks",
+     "draft": "within 8 weeks",
+     "correct": true,
+     "retrieved": [
+      "uk-your-partner-and-children#13",
+      "uk-extend-your-visa#13",
+      "uk-apply-from-outside-the-uk#4",
+      "uk-your-partner-and-children#9",
+      "uk-switch-to-this-visa#8"
+     ],
+     "top_score": 8.82,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "within 8 weeks",
+       "chunk": "uk-your-partner-and-children#13",
+       "quotes": [
+        "Once they’ve applied online, proved their identity and provided their documents, they’ll usually get a decision within 8 weeks."
+       ],
+       "support": 1.0,
+       "gold_paragraph": false,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 565,
+     "tokens_out": 264,
+     "llm_ms": 11610
+    },
+    {
+     "id": "d04",
+     "kind": "yesno",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "No",
+     "draft": "No",
+     "correct": true,
+     "retrieved": [
+      "uk-extend-your-visa#0",
+      "uk-extend-your-visa#14",
+      "uk-extend-your-visa#2",
+      "uk-extend-your-visa#11",
+      "uk-extend-your-visa#5"
+     ],
+     "top_score": 6.407,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [
+      {
+       "text": "No",
+       "chunk": "uk-extend-your-visa#0",
+       "quotes": [
+        "You can usually apply to extend a Skilled Worker visa or a Tier 2 (General) work visa if all of the following are true:"
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 514,
+     "tokens_out": 268,
+     "llm_ms": 11386
+    },
+    {
+     "id": "d05",
+     "kind": "exception",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "Yes",
+     "draft": "Yes",
+     "correct": false,
+     "retrieved": [
+      "uk-knowledge-of-english#5",
+      "uk-knowledge-of-english#4",
+      "uk-knowledge-of-english#0",
+      "uk-knowledge-of-english#1",
+      "uk-knowledge-of-english#2"
+     ],
+     "top_score": 8.111,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [
+      {
+       "text": "Yes",
+       "chunk": "uk-knowledge-of-english#5",
+       "quotes": [
+        "You do not need to prove your knowledge of English if you’re a national of one of the following countries or territories:"
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 680,
+     "tokens_out": 221,
+     "llm_ms": 10485
+    },
+    {
+     "id": "d06",
+     "kind": "condition",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
+     "draft": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
+     "correct": true,
+     "retrieved": [
+      "uk-second-job#4",
+      "uk-overview#6",
+      "uk-overview#1",
+      "uk-your-job#0",
+      "uk-second-job#1"
+     ],
+     "top_score": 8.86,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [
+      {
+       "text": "It must be unpaid and for one of the following: a registered charity, a voluntary organisation, an associated fundraising body, or a statutory body.",
+       "chunk": "uk-second-job#4",
+       "quotes": [
+        "You can do voluntary work while on the Skilled Worker visa.",
+        "This must be unpaid (except for reasonable expenses such as travel) and for one of the following:",
+        "- an associated fundraising body (an organisation that raises money for a charity or voluntary organisation)"
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 939,
+     "tokens_out": 268,
+     "llm_ms": 14101
+    },
+    {
+     "id": "d07",
+     "kind": "amount",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "£315",
+     "draft": "£315",
+     "correct": true,
+     "retrieved": [
+      "uk-your-partner-and-children#5",
+      "uk-how-much-it-costs#1",
+      "uk-how-much-it-costs#3",
+      "uk-how-much-it-costs#2",
+      "uk-how-much-it-costs#0"
+     ],
+     "top_score": 7.722,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "£315",
+       "chunk": "uk-your-partner-and-children#5",
+       "quotes": [
+        "You - or your partner or child - would need to have £600 to bring your partner and one child with you to the UK (£285 for your partner and £315 for your child)."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 1141,
+     "tokens_out": 273,
+     "llm_ms": 10994
+    },
+    {
+     "id": "d08",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "4 years",
+     "draft": "4 years",
+     "correct": true,
+     "retrieved": [
+      "uk-certificate-of-sponsorship-before-4-april-2024#5",
+      "uk-when-you-can-be-paid-less#4",
+      "uk-certificate-of-sponsorship-before-4-april-2024#1",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-certificate-of-sponsorship-before-4-april-2024#3"
+     ],
+     "top_score": 5.3,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "4 years",
+       "chunk": "uk-certificate-of-sponsorship-before-4-april-2024#5",
+       "quotes": [
+        "You can be paid at least 70% of the lower going rate if your salary will be at least £25,000 per year.",
+        "Your total stay in the UK cannot be more than 4 years."
+       ],
+       "support": 1.0,
+       "gold_paragraph": false,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 967,
+     "tokens_out": 361,
+     "llm_ms": 16398
+    },
+    {
+     "id": "d09",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "90 days",
+     "draft": "90 days",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#14",
+      "nl-hsm-brochure#51",
+      "nl-hsm-brochure#13",
+      "nl-hsm-brochure#18",
+      "nl-report-changes#3"
+     ],
+     "top_score": 8.298,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "90 days",
+       "chunk": "nl-hsm-brochure#14",
+       "quotes": [
+        "You have a period of 90 days within which you can pick up the MVV."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 1026,
+     "tokens_out": 282,
+     "llm_ms": 15223
+    },
+    {
+     "id": "d10",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "3 months",
+     "draft": "3 months",
+     "correct": true,
+     "retrieved": [
+      "nl-apply-recognition#6",
+      "nl-apply-recognition#3",
+      "nl-apply-recognition#21",
+      "nl-recognition-withdrawal#3",
+      "nl-apply-recognition#13"
+     ],
+     "top_score": 8.807,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "3 months",
+       "chunk": "nl-apply-recognition#21",
+       "quotes": [
+        "Wait for decision on application The IND must take a decision within 3 months.",
+        "We can extend the decision period if it takes longer to decide."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 1045,
+     "tokens_out": 260,
+     "llm_ms": 11257
+    },
+    {
+     "id": "d11",
+     "kind": "yesno",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "No",
+     "draft": "No",
+     "correct": true,
+     "retrieved": [
+      "nl-apply-recognition#5",
+      "nl-sponsor-obligations#22",
+      "nl-sponsor-obligations#33",
+      "nl-sponsor-obligations#21",
+      "nl-apply-recognition#2"
+     ],
+     "top_score": 5.985,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [
+      {
+       "text": "No",
+       "chunk": "nl-apply-recognition#5",
+       "quotes": [
+        "Recognition is mandatory if you want to apply for these residence purposes as a company, educational institution or organisation.",
+        "- Holder of a European Blue Card"
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 1132,
+     "tokens_out": 306,
+     "llm_ms": 12087
+    },
+    {
+     "id": "d12",
+     "kind": "amount",
+     "answerable": true,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": false,
+     "retrieved": [
+      "nl-fees#13",
+      "nl-fees#3",
+      "nl-fees#27",
+      "nl-fees#4",
+      "nl-fees#34"
+     ],
+     "top_score": 4.142,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 638,
+     "tokens_out": 394,
+     "llm_ms": 13367
+    },
+    {
+     "id": "d13",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "5 years",
+     "draft": "5 years",
+     "correct": true,
+     "retrieved": [
+      "nl-recognition-withdrawal#3",
+      "nl-recognition-withdrawal#1",
+      "nl-recognition-withdrawal#4",
+      "nl-apply-recognition#13",
+      "nl-apply-recognition#6"
+     ],
+     "top_score": 9.938,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "5 years",
+       "chunk": "nl-recognition-withdrawal#3",
+       "quotes": [
+        "The IND may refuse your organisation as a recognised sponsor for a maximum of 5 years."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 860,
+     "tokens_out": 227,
+     "llm_ms": 8909
+    },
+    {
+     "id": "d14",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "up to three months (90 days)",
+     "draft": "up to three months (90 days)",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#13",
+      "eu-blue-card#10",
+      "eu-blue-card#14",
+      "eu-blue-card#2",
+      "eu-blue-card#15"
+     ],
+     "top_score": 10.519,
+     "recall": true,
+     "numbers": 1,
+     "numbers_verbatim": 1,
+     "claims": [
+      {
+       "text": "up to three months (90 days)",
+       "chunk": "eu-blue-card#13",
+       "quotes": [
+        "You can visit other EU Member States for up to three months (90 days) during a six-month period (180 days).",
+        "You may, after living legally for 12 months in the Member State that issued the EU Blue Card, move, live and work with your family in another Member State."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 721,
+     "tokens_out": 253,
+     "llm_ms": 9639
+    },
+    {
+     "id": "d15",
+     "kind": "time",
+     "answerable": true,
+     "answered": true,
+     "reason": "",
+     "answer": "six months",
+     "draft": "six months",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#16",
+      "eu-blue-card#14",
+      "eu-blue-card#10",
+      "eu-blue-card#11",
+      "nl-required-amounts#20"
+     ],
+     "top_score": 9.399,
+     "recall": true,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [
+      {
+       "text": "six months",
+       "chunk": "eu-blue-card#16",
+       "quotes": [
+        "If you become unemployed and hold an EU Blue Card for more than 2 years, you have six months to find a new job."
+       ],
+       "support": 1.0,
+       "gold_paragraph": true,
+       "quotes_verbatim": true
+      }
+     ],
+     "tokens_in": 606,
+     "tokens_out": 252,
+     "llm_ms": 8305
+    },
+    {
+     "id": "d16",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "uk-how-much-it-costs#1",
+      "uk-when-you-can-be-paid-less#3",
+      "uk-how-much-it-costs#2",
+      "uk-your-partner-and-children#7",
+      "uk-how-much-it-costs#0"
+     ],
+     "top_score": 3.107,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1085,
+     "tokens_out": 294,
+     "llm_ms": 11717
+    },
+    {
+     "id": "d17",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "low_relevance",
+     "answer": "",
+     "draft": "",
+     "correct": true,
+     "retrieved": [
+      "uk-when-you-can-be-paid-less#3",
+      "uk-knowledge-of-english#3",
+      "nl-fees#29",
+      "nl-fees#27",
+      "nl-fees#13"
+     ],
+     "top_score": -1.407,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "llm_ms": 0
+    },
+    {
+     "id": "d18",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "",
+     "correct": true,
+     "retrieved": [
+      "uk-extend-your-visa#6",
+      "uk-extend-your-visa#7",
+      "uk-your-job#4",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-your-job#0"
+     ],
+     "top_score": 5.614,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1467,
+     "tokens_out": 800,
+     "llm_ms": 36103
+    },
+    {
+     "id": "d19",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "low_relevance",
+     "answer": "",
+     "draft": "",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#14",
+      "nl-hsm-brochure#13",
+      "nl-hsm-brochure#51",
+      "nl-hsm-brochure#18",
+      "nl-hsm-brochure#50"
+     ],
+     "top_score": -0.789,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "llm_ms": 0
+    },
+    {
+     "id": "d20",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "eu-blue-card#2",
+      "nl-required-amounts#20",
+      "nl-required-amounts#18",
+      "nl-required-amounts#21",
+      "nl-required-amounts#17"
+     ],
+     "top_score": 3.165,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 1045,
+     "tokens_out": 333,
+     "llm_ms": 13707
+    },
+    {
+     "id": "d21",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "low_relevance",
+     "answer": "",
+     "draft": "",
+     "correct": true,
+     "retrieved": [
+      "uk-your-job#0",
+      "uk-when-you-can-be-paid-less#0",
+      "uk-overview#0",
+      "uk-how-much-it-costs#0",
+      "uk-your-job#4"
+     ],
+     "top_score": -3.738,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "llm_ms": 0
+    },
+    {
+     "id": "d22",
+     "kind": "unanswerable",
+     "answerable": false,
+     "answered": false,
+     "reason": "model_abstained",
+     "answer": "",
+     "draft": "Not enough information",
+     "correct": true,
+     "retrieved": [
+      "nl-hsm-brochure#16",
+      "nl-hsm-brochure#0",
+      "uk-overview#4",
+      "nl-hsm-brochure#21",
+      "nl-hsm-brochure#18"
+     ],
+     "top_score": 1.351,
+     "recall": null,
+     "numbers": 0,
+     "numbers_verbatim": 0,
+     "claims": [],
+     "tokens_in": 781,
+     "tokens_out": 253,
+     "llm_ms": 9981
+    }
+   ]
+  }
+ }
+}

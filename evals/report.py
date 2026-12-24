@@ -33,7 +33,7 @@ def wilson(hits: int, n: int, z: float = 1.96) -> str:
 
 def ablation(run: dict) -> str:
     lines = [
-        "| Pipeline | Recall@5 | Correct answers | Wrong answers | Invented answers | Cited paragraph is right |",
+        "| Pipeline | Recall@5 | Correct answers | Wrong answers | Invented answers | Citation correct |",
         "|---|---|---|---|---|---|",
     ]
     for name, label in NAMES.items():

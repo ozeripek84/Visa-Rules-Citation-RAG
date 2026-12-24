@@ -30,8 +30,10 @@ PRICES = {
 TOP_K = 5
 CANDIDATES = 20  # how many fused hits the re-ranker sees
 
-# Both thresholds were chosen on evals/dev.jsonl, never on the test set (see evals/tune.py).
-MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "-4.0"))
+# Chosen on evals/dev.jsonl, never on the test set (see evals/tune.py). No value in the sweep changed an
+# answer there: 0.0 only saves the model call on hopeless questions (the lowest answerable one scored 4.1),
+# and 0.6 stays as a safety net.
+MIN_RERANK_SCORE = float(os.getenv("MIN_RERANK_SCORE", "0.0"))
 MIN_SUPPORT = float(os.getenv("MIN_SUPPORT", "0.6"))
 
 DISCLAIMER = (

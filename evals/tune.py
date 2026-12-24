@@ -21,17 +21,18 @@ print(
     "top re-rank score, unanswerable:",
     sorted(round(h[0][1], 1) for q, h in zip(questions, hits, strict=True) if not q["answerable"]),
 )
-print("min_score min_support | correct answers, wrong answers, fabricated")
+print("min_score min_support | correct answers, wrong answers, fabricated, model calls saved")
 for score in (-99.0, -6.0, -4.0, -2.0, 0.0, 2.0):
     for support in (0.0, 0.4, 0.6, 0.8, 1.0):
         config.MIN_RERANK_SCORE, config.MIN_SUPPORT = score, support
-        correct = wrong = fabricated = 0
+        correct = wrong = fabricated = saved = 0
         for question, given in zip(questions, hits, strict=True):
             result = assistant.ask(question["question"], hits=given)
+            saved += result.reason == "low_relevance"
             if question["answerable"]:
                 good = result.answered and is_correct(question, result.answer)
                 correct += good
                 wrong += result.answered and not good
             else:
                 fabricated += result.answered
-        print(f"{score:9} {support:11} | {correct:2} {wrong:2} {fabricated:2}")
+        print(f"{score:9} {support:11} | {correct:2} {wrong:2} {fabricated:2} {saved:2}")
