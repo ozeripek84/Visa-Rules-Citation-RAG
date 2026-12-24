@@ -26,6 +26,13 @@ jobs:
       - run: uv run evals/run.py --retrieval-only
       # Fails if a number in the README no longer matches evals/results.
       - run: uv run evals/report.py --check
+      # Fails if the stored answers of the full service became worse than the accepted ones (evals/baseline.json).
+      - run: uv run evals/gate.py
+      - uses: ozeripek84/Evaluation-Dashboard-RAG@f1a5c9006895d91992a9009f8cc73eb1834bbee9
+        with:
+          run: .cache/runs/full.json
+          baseline: evals/baseline.json
+          min: hit_rate=0.95 refusal_accuracy=0.9
 
   image:
     runs-on: ubuntu-latest

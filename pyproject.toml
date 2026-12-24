@@ -19,8 +19,11 @@ dependencies = [
 visa-rag = "visa_rag.cli:main"
 
 [dependency-groups]
-dev = ["httpx>=0.28", "pytest>=9", "ruff>=0.17"]
+dev = ["httpx>=0.28", "pytest>=9", "rag-evalkit", "ruff>=0.17"]
 fetch = ["beautifulsoup4>=4.13", "httpx>=0.28", "pdfplumber>=0.11"]
+
+[tool.uv.sources]
+rag-evalkit = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG", rev = "f1a5c9006895d91992a9009f8cc73eb1834bbee9" }
 
 [build-system]
 requires = ["hatchling"]
