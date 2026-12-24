@@ -77,21 +77,29 @@ def sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z‘“(])|\n+", text) if s.strip()]
 
 
-def pick_quotes(wanted: set[str], amounts: set[str], chunk: Chunk, limit: int = 3) -> list[str]:
-    """The fewest verbatim lines of the chunk that cover the claim, numbers first, in document order."""
+def pick_quotes(claim: set[str], question: set[str], amounts: set[str], chunk: Chunk) -> list[str]:
+    """Up to three verbatim lines of the chunk that cover the claim, in document order.
+
+    The question only helps to find the first line; a further line must add something the claim says. On a tie
+    the line that states fewer other amounts wins, so a table row about another case is not quoted.
+    """
     lines = sentences(chunk.text)
     picked: list[int] = []
-    words_left, amounts_left = set(wanted), set(amounts)
-    while len(picked) < limit:
+    words_left, amounts_left = claim | question, set(amounts)
+    while len(picked) < 3:
         gains = [
-            (3 * len(numbers.values(line) & amounts_left) + len(content(line) & words_left), -i)
+            (
+                3 * len(numbers.values(line) & amounts_left) + len(content(line) & words_left),
+                -len(numbers.values(line) - amounts),
+                -i,
+            )
             for i, line in enumerate(lines)
         ]
-        gain, position = max(gains)
-        if gain < (1 if not picked else 2):
+        gain, _, position = max(gains)
+        if gain < (2 if picked else 1):
             break
         picked.append(-position)
-        words_left -= content(lines[-position])
+        words_left = (words_left & claim) - content(lines[-position])
         amounts_left -= numbers.values(lines[-position])
     return [lines[i] for i in sorted(picked)]
 
@@ -109,7 +117,7 @@ def ground(text: str, question: str, chunks: list[Chunk], cited: list[int]) -> C
         overlap = len((wanted | given) & content(chunk.indexed)) / max(1, len(wanted | given))
         rank = support + 0.5 * overlap + (0.25 if i in cited else 0) - 0.01 * i
         if support >= config.MIN_SUPPORT and rank > best_rank:
-            quotes = pick_quotes(wanted | given, numbers.values(text), chunk)
+            quotes = pick_quotes(wanted, given, numbers.values(text), chunk)
             if quotes:
                 best, best_rank = Claim(text, quotes, round(support, 2), chunk), rank
     return best
