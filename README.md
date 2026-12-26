@@ -31,6 +31,8 @@ flowchart LR
 
 ## Results
 
+**The model is small, on purpose.** The answers were written by OCC-RAG-0.6B, a very small model that runs on a laptop. It is the bottleneck, not the search: in all 10 questions that the service failed, the right paragraph was among the five. I expect a stronger model to do better, but that was not measured.
+
 <!-- ablation -->
 | Pipeline | Recall@5 | Correct answers | Wrong answers | Invented answers | Citation correct |
 |---|---|---|---|---|---|
